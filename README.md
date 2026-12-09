@@ -14,3 +14,7 @@ A test repository for the Jenkins webhook notifier plugin, used as a GitHub mult
 | Open a pull request | `webhook`, with `pr_*` fields |
 | Click Build Now | `manual` |
 | Enable the `cron` trigger in the Jenkinsfile | `timer` |
+
+## Test change
+
+This line is added on the feature/test branch, to open a pull request that Jenkins builds as a pull request build.
