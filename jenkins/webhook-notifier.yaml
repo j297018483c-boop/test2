@@ -1,0 +1,10 @@
+# Jenkins Configuration as Code for the webhook notifier plugin.
+# Copy it to the Jenkins home "casc" folder (the plugin repo's scripts/restart-jenkins.sh does this from its own casc/).
+# Every Pipeline job reports its stages to this URL; no change to any Jenkinsfile is needed.
+unclassified:
+  webhookNotifier:
+    enabled: true
+    # From inside the Jenkins container, a receiver on your machine is at host.docker.internal.
+    url: "http://host.docker.internal:9000"
+    format: "ci-event-v1"
+    timeoutSeconds: 10
