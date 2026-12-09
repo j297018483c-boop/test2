@@ -1,12 +1,15 @@
 // Test pipeline for the Jenkins webhook notifier plugin, run as a GitHub multibranch job.
-// Webhook reporting needs nothing here: it is switched on for every job in the Jenkins configuration
-// (jenkins/webhook-notifier.yaml). Every stage and the final build result are sent to the webhook.
+// Every stage and the final build result are sent to the webhook. The URL comes from the Jenkins configuration
+// (jenkins/webhook-notifier.yaml); the option below picks the ci-event-v1 format for this job.
 
 pipeline {
     agent any
 
     options {
         timeout(time: 10, unit: 'MINUTES')
+        // Report this job in the ci-event-v1 format (build.context with commits, run.started, run.completed).
+        // The webhook URL is the one set for the whole Jenkins in jenkins/webhook-notifier.yaml.
+        webhookNotifier(enabled: true, format: 'ci-event-v1')
     }
 
     // Uncomment to test trigger_type "timer": the build then starts every few minutes by itself.
